@@ -11,6 +11,7 @@ import {
   BotMessageSquare,
   Home,
   PanelLeft,
+  Calendar,
 } from 'lucide-react';
 import Link from 'next/link';
 import { NexusLearnLogo } from '@/components/icons';
@@ -69,6 +70,13 @@ export default function RootLayout({
                     >
                       <Home className="h-5 w-5" />
                       Dashboard
+                    </Link>
+                    <Link
+                      href="/academic-coach"
+                      className="flex items-center gap-4 px-2.5 text-muted-foreground hover:text-foreground"
+                    >
+                      <Calendar className="h-5 w-5" />
+                      Academic Coach
                     </Link>
                     <Link
                       href="/career-mentor"

@@ -13,12 +13,14 @@ import {
   Briefcase,
   BotMessageSquare,
   Home,
+  Calendar,
 } from 'lucide-react';
 import { NexusLearnLogo } from '@/components/icons';
 import { cn } from '@/lib/utils';
 
 const navItems = [
   { href: '/', icon: Home, label: 'Dashboard' },
+  { href: '/academic-coach', icon: Calendar, label: 'Academic Coach' },
   { href: '/career-mentor', icon: Briefcase, label: 'Career Mentor' },
   { href: '/mock-interview', icon: BotMessageSquare, label: 'Mock Interview' },
   { href: '/learning-tools', icon: BookOpen, label: 'Learning Tools' },

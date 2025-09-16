@@ -8,7 +8,7 @@ const agents = [
     title: 'Academic Coach',
     description:
       'Get AI-powered summaries and insights from your weekly schedule.',
-    href: '/',
+    href: '/academic-coach',
     icon: Calendar,
   },
   {
