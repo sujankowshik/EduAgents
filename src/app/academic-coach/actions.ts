@@ -17,7 +17,12 @@ async function parseFile(file: File): Promise<string> {
     } else if (file.type.startsWith('text/')) {
         return new TextDecoder().decode(buffer);
     }
-    throw new Error('Unsupported file type');
+    // Fallback for other file types that might contain text
+    try {
+        return new TextDecoder('utf-8', { fatal: true }).decode(buffer);
+    } catch (error) {
+        throw new Error('Unsupported file type. Please upload a PDF, DOCX, or a text-based file.');
+    }
 }
 
 export async function getWeeklySummary(prevState: any, formData: FormData) {
