@@ -1,7 +1,8 @@
 'use client';
 
 import { BarChart, FileUp, Lightbulb, PieChartIcon } from 'lucide-react';
-import { useFormState, useFormStatus } from 'react-dom';
+import { useActionState } from 'react';
+import { useFormStatus } from 'react-dom';
 import {
   Card,
   CardContent,
@@ -84,7 +85,7 @@ function SubmitButton() {
 
 export function DashboardClient() {
   const initialState = { message: null, summary: null };
-  const [state, dispatch] = useFormState(getWeeklySummary, initialState);
+  const [state, dispatch] = useActionState(getWeeklySummary, initialState);
 
   return (
     <div className="grid auto-rows-max items-start gap-4 md:gap-8 lg:col-span-2">

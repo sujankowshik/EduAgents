@@ -1,7 +1,8 @@
 'use client';
 
 import React from 'react';
-import { useFormState, useFormStatus } from 'react-dom';
+import { useActionState } from 'react';
+import { useFormStatus } from 'react-dom';
 import {
   Card,
   CardContent,
@@ -35,7 +36,7 @@ function SubmitButton() {
 
 export function LearningToolsClient() {
   const initialState = { message: null, flashcards: null };
-  const [state, dispatch] = useFormState(getFlashcards, initialState);
+  const [state, dispatch] = useActionState(getFlashcards, initialState);
   const { pending } = useFormStatus();
 
   return (

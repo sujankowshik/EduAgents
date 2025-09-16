@@ -1,7 +1,8 @@
 'use client';
 
 import { getCareerReport } from '../actions';
-import { useFormState, useFormStatus } from 'react-dom';
+import { useActionState } from 'react';
+import { useFormStatus } from 'react-dom';
 import {
   Card,
   CardContent,
@@ -40,7 +41,7 @@ function SubmitButton() {
 
 export function CareerMentorClient() {
   const initialState = { message: null, report: null };
-  const [state, dispatch] = useFormState(getCareerReport, initialState);
+  const [state, dispatch] = useActionState(getCareerReport, initialState);
   const [resumeFile, setResumeFile] = React.useState<File | null>(null);
   const formRef = React.useRef<HTMLFormElement>(null);
   const { toast } = useToast();
