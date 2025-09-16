@@ -1,3 +1,4 @@
+
 'use server';
 
 /**
@@ -14,9 +15,12 @@ import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const AcademicCoachProvidesWeeklySummaryInputSchema = z.object({
+  timetable: z
+    .string()
+    .describe('The timetable data as a string.'),
   syllabus: z
     .string()
-    .describe('The syllabus data as a string.'),
+    .describe('The syllabus data as a string (optional).'),
 });
 export type AcademicCoachProvidesWeeklySummaryInput = z.infer<
   typeof AcademicCoachProvidesWeeklySummaryInputSchema
@@ -26,7 +30,7 @@ const AcademicCoachProvidesWeeklySummaryOutputSchema = z.object({
   timetableData: z
     .string()
     .describe(
-      'AI-generated timetable data as a string. Each line represents a single class in the format: Day, Time, Subject, Location.'
+      'The provided timetable, formatted as a string. Each line represents a single class in the format: Day, HH:MM-HH:MM, Subject, Location.'
     ),
   performanceInsights: z
     .string()
@@ -63,20 +67,23 @@ const prompt = ai.definePrompt({
   name: 'academicCoachProvidesWeeklySummaryPrompt',
   input: {schema: AcademicCoachProvidesWeeklySummaryInputSchema},
   output: {schema: AcademicCoachProvidesWeeklySummaryOutputSchema},
-  prompt: `You are an expert AI academic coach. Your task is to provide a comprehensive "Smart Study Coach" analysis and generate a weekly timetable based on a student's syllabus.
+  prompt: `You are an expert AI academic coach. Your task is to provide a comprehensive "Smart Study Coach" analysis based on a student's timetable and syllabus.
 
-Analyze the following syllabus:
+Analyze the following timetable and syllabus:
+
+Timetable Data:
+{{{timetable}}}
 
 Syllabus Data:
 {{{syllabus}}}
 
 Based on the data, generate the following five components:
 
-1.  **Timetable Data:** Create a plausible weekly class schedule based on the subjects in the syllabus. Assume a standard university schedule (Monday-Friday, 8am-6pm). Output this as a string where each line is a class in the format: Day, HH:MM-HH:MM, Subject, Location. Make up reasonable locations like 'Room 101'.
+1.  **Timetable Data:** Re-format the provided timetable data into a clean string where each line represents a class in the format: Day, HH:MM-HH:MM, Subject, Location. Use the exact data from the input.
 
-2.  **Performance Insights:** Provide an analysis of the academic load based on the generated timetable. Identify strengths (e.g., well-balanced schedule) and areas for focus (e.g., heavy load on certain days, back-to-back difficult subjects).
+2.  **Performance Insights:** Provide an analysis of the academic load based on the timetable and syllabus. Identify strengths (e.g., well-balanced schedule) and areas for focus (e.g., heavy load on certain days, back-to-back difficult subjects).
 
-3.  **Weekly Study Plan:** Create a detailed, actionable study plan in a clear, easy-to-read table format. The plan should allocate specific study blocks for each subject, considering the generated class schedule and topics from the syllabus.
+3.  **Weekly Study Plan:** Create a detailed, actionable study plan in a clear, easy-to-read table format. The plan should allocate specific study blocks for each subject, considering the class schedule and topics from the syllabus (if provided).
 
 4.  **Recommended Actions:** Suggest a list of 2-3 concrete actions the student can take to improve their learning. For each recommendation, explain *why* it is being suggested. Example: "Recommendation: Review 'Calculus' notes for 15 minutes after each class. Why: This reinforces new concepts immediately, improving long-term retention."
 
@@ -94,6 +101,11 @@ const academicCoachProvidesWeeklySummaryFlow = ai.defineFlow(
   },
   async input => {
     const {output} = await prompt(input);
-    return output!;
+    // The timetableData should be the same as the input timetable, just potentially reformatted by the LLM.
+    // To ensure it's correct, we'll just use the input directly.
+    return {
+      ...(output!),
+      timetableData: input.timetable
+    };
   }
 );

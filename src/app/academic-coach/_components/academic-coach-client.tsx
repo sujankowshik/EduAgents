@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useActionState } from 'react';
@@ -81,28 +82,47 @@ export function AcademicCoachClient() {
       </div>
 
       <form action={dispatch}>
-        <Card className="max-w-2xl mx-auto">
+        <Card className="max-w-4xl mx-auto">
           <CardHeader>
-            <CardTitle>Syllabus</CardTitle>
+            <CardTitle>Timetable & Syllabus</CardTitle>
             <CardDescription>
-              Paste your syllabus below or upload a file. The AI will generate a timetable and study plan.
+             Provide your timetable and syllabus. The AI will generate an optimized study plan and insights.
             </CardDescription>
           </CardHeader>
-          <CardContent>
-            <Textarea
-              name="syllabus"
-              rows={12}
-              placeholder="Paste your syllabus content here..."
-              required
-            />
+          <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-6">
+             <div className="space-y-2">
+                <Label htmlFor="timetable">Timetable</Label>
+                <Textarea
+                id="timetable"
+                name="timetable"
+                rows={12}
+                placeholder="Paste your timetable content here..."
+                required
+                />
+                 <Button variant="outline" className="w-full" asChild>
+                   <Label htmlFor="timetable-file" className="cursor-pointer">
+                    <Upload className="mr-2 h-4 w-4" /> Upload Timetable
+                    <Input id="timetable-file" name="timetable-file" type="file" className="sr-only" />
+                  </Label>
+                </Button>
+            </div>
+             <div className="space-y-2">
+                <Label htmlFor="syllabus">Syllabus (Optional)</Label>
+                <Textarea
+                id="syllabus"
+                name="syllabus"
+                rows={12}
+                placeholder="Paste your syllabus content here..."
+                />
+                 <Button variant="outline" className="w-full" asChild>
+                   <Label htmlFor="syllabus-file" className="cursor-pointer">
+                    <Upload className="mr-2 h-4 w-4" /> Upload Syllabus
+                    <Input id="syllabus-file" name="syllabus-file" type="file" className="sr-only" />
+                  </Label>
+                </Button>
+            </div>
           </CardContent>
           <CardFooter className="flex-col gap-4">
-             <Button variant="outline" className="w-full" asChild>
-               <Label htmlFor="syllabus-file" className="cursor-pointer">
-                <Upload className="mr-2 h-4 w-4" /> Upload Syllabus
-                <Input id="syllabus-file" type="file" className="sr-only" />
-              </Label>
-            </Button>
             <SubmitButton />
           </CardFooter>
         </Card>
