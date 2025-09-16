@@ -39,7 +39,10 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className={cn('font-body antialiased', 'min-h-screen w-full')}>
+      <body
+        className={cn('font-body antialiased', 'min-h-screen w-full')}
+        suppressHydrationWarning={true}
+      >
         <div className="flex min-h-screen w-full flex-col bg-muted/40">
           <AppSidebar />
           <div className="flex flex-col sm:gap-4 sm:py-4 sm:pl-14">
