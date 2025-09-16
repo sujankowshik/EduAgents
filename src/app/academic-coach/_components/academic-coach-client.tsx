@@ -1,7 +1,7 @@
 
 'use client';
 
-import React, { useActionState, useState, useTransition } from 'react';
+import React, { useActionState, useState } from 'react';
 import { useFormStatus } from 'react-dom';
 import {
   Card,
@@ -31,8 +31,6 @@ import {
   Pie,
   Cell,
 } from 'recharts';
-import { useToast } from '@/hooks/use-toast';
-
 
 // Mock Data for Charts
 const weeklySubjectData = [
@@ -75,53 +73,22 @@ function SubmitButton() {
 export function AcademicCoachClient() {
   const initialState = { message: null, summary: null };
   const [state, dispatch] = useActionState(getWeeklySummary, initialState);
-  const [timetableContent, setTimetableContent] = useState('');
-  const [syllabusContent, setSyllabusContent] = useState('');
   const [timetableFile, setTimetableFile] = useState<File | null>(null);
   const [syllabusFile, setSyllabusFile] = useState<File | null>(null);
-  const { toast } = useToast();
 
-  const handleFileChange = async (
-    e: React.ChangeEvent<HTMLInputElement>,
-    setter: React.Dispatch<React.SetStateAction<string>>,
-    fileSetter: React.Dispatch<React.SetStateAction<File | null>>
-  ) => {
+  const handleTimetableFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (!file) return;
-
-    fileSetter(file);
-
-    const reader = new FileReader();
-    reader.onload = async (event) => {
-        const buffer = event.target?.result;
-        if (buffer) {
-            const text = await parseFile(file.type, buffer as ArrayBuffer);
-            setter(text);
-        }
-    };
-    reader.readAsArrayBuffer(file);
+    if (file) {
+      setTimetableFile(file);
+    }
   };
 
-  const parseFile = async (fileType: string, buffer: ArrayBuffer): Promise<string> => {
-      if (fileType.includes('pdf')) {
-          const pdf = await import('pdf-parse/lib/pdf-parse');
-          const data = await pdf(Buffer.from(buffer));
-          return data.text;
-      } else if (fileType.includes('vnd.openxmlformats-officedocument.wordprocessingml.document')) {
-          const mammoth = await import('mammoth');
-          const { value } = await mammoth.extractRawText({ arrayBuffer: buffer });
-          return value;
-      } else if (fileType.startsWith('text/')) {
-          return new TextDecoder().decode(buffer);
-      }
-      toast({
-          title: "Unsupported File Type",
-          description: "Please upload a PDF, DOCX, or plain text file.",
-          variant: "destructive"
-      });
-      return '';
+  const handleSyllabusFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      setSyllabusFile(file);
+    }
   };
-
 
   return (
     <div className="space-y-8">
@@ -144,11 +111,8 @@ export function AcademicCoachClient() {
                 <Textarea
                   id="timetable"
                   name="timetable"
-                  value={timetableContent}
-                  onChange={(e) => setTimetableContent(e.target.value)}
                   rows={12}
-                  placeholder="Paste your timetable content here..."
-                  required
+                  placeholder="Paste your timetable content here, or upload a file below."
                 />
                  <Button variant="outline" className="w-full" asChild>
                    <Label htmlFor="timetable-file" className="cursor-pointer">
@@ -158,7 +122,7 @@ export function AcademicCoachClient() {
                       name="timetable-file" 
                       type="file" 
                       className="sr-only"
-                      onChange={(e) => handleFileChange(e, setTimetableContent, setTimetableFile)}
+                      onChange={handleTimetableFileChange}
                     />
                   </Label>
                 </Button>
@@ -168,10 +132,8 @@ export function AcademicCoachClient() {
                 <Textarea
                   id="syllabus"
                   name="syllabus"
-                  value={syllabusContent}
-                  onChange={(e) => setSyllabusContent(e.target.value)}
                   rows={12}
-                  placeholder="Paste your syllabus content here..."
+                  placeholder="Paste your syllabus content here, or upload a file below."
                 />
                  <Button variant="outline" className="w-full" asChild>
                    <Label htmlFor="syllabus-file" className="cursor-pointer">
@@ -181,7 +143,7 @@ export function AcademicCoachClient() {
                       name="syllabus-file" 
                       type="file" 
                       className="sr-only"
-                      onChange={(e) => handleFileChange(e, setSyllabusContent, setSyllabusFile)}
+                      onChange={handleSyllabusFileChange}
                     />
                   </Label>
                 </Button>
