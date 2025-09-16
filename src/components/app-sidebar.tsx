@@ -38,10 +38,10 @@ export function AppSidebar() {
       <nav className="flex flex-col items-center gap-4 px-2 py-4">
         <Link
           href="/dashboard"
-          className="group flex h-9 w-9 shrink-0 items-center justify-center gap-2 rounded-full bg-primary text-lg font-semibold text-primary-foreground md:h-8 md:w-8 md:text-base"
+          className="group flex h-9 w-9 shrink-0 items-center justify-center gap-2 rounded-full bg-primary text-lg font-semibold text-primary-foreground md:h-8 md:w-8 md:text-base hover-glow"
         >
           <EduAgentsLogo className="h-5 w-5 transition-all group-hover:scale-110" />
-          <span className="sr-only">Edu Agents</span>
+          <span className="sr-only">EduAgents</span>
         </Link>
         <TooltipProvider>
           {navItems.map((item) => (
@@ -50,7 +50,7 @@ export function AppSidebar() {
                 <Link
                   href={item.href}
                   className={cn(
-                    'flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:text-foreground md:h-8 md:w-8',
+                    'flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:text-foreground md:h-8 md:w-8 hover-glow',
                     pathname === item.href && 'bg-accent text-accent-foreground'
                   )}
                 >

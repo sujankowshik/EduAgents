@@ -32,7 +32,7 @@ const agents = [
 ];
 
 export function DashboardClient() {
-  const userName = 'Edu Agent'; // This would be dynamic in a real app
+  const userName = 'EduAgent'; // This would be dynamic in a real app
 
   return (
     <div>

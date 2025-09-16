@@ -25,7 +25,7 @@ export function AgentCard({
   icon: Icon,
 }: AgentCardProps) {
   return (
-    <Card className="flex h-full flex-col transition-all hover:border-primary/50 hover:shadow-lg">
+    <Card className="flex h-full flex-col transition-all hover:border-primary/50 hover:shadow-lg hover-glow">
       <CardHeader>
         <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10">
           <Icon className="h-6 w-6 text-primary" />
