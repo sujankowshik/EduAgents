@@ -7,25 +7,25 @@ import { User } from 'lucide-react';
 const agents = [
   {
     title: 'Timetable Generator',
-    description: 'Plan your week with AI. Let us build your schedule.',
+    description: 'Generate and manage your weekly schedule with AI.',
     href: '/timetable-generator',
     icon: Calendar,
   },
   {
     title: 'Career Mentor',
-    description: 'Get career advice, a smart roadmap, and resume feedback.',
+    description: 'Get a personalized career road map and resume analysis.',
     href: '/career-mentor',
     icon: Briefcase,
   },
   {
     title: 'Mock Interview',
-    description: 'Practice interviews with real-time AI feedback.',
+    description: 'Practice live interviews with real-time AI feedback.',
     href: '/mock-interview',
     icon: BotMessageSquare,
   },
   {
     title: 'Learning Agent',
-    description: 'Ask any question. Get expert academic answers instantly.',
+    description: 'Ask any academic question, get instant expert answers.',
     href: '/learning-agent',
     icon: BookOpen,
   },
