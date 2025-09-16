@@ -14,7 +14,7 @@ import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { getWeeklySummary } from '../actions';
 import { TimetableGrid } from '@/app/_components/timetable-grid';
-import { Sparkles, Loader2, Upload } from 'lucide-react';
+import { Sparkles, Loader2, Upload, Droplets } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import {
@@ -30,15 +30,6 @@ import {
   Pie,
   Cell,
 } from 'recharts';
-
-const timetableDataString = `Monday, 9:00-11:00, Calculus, Room 101
-Monday, 13:00-16:00, Physics Lab, Lab A
-Tuesday, 11:00-13:00, Data Structures, Room 203
-Wednesday, 9:00-11:00, Calculus, Room 101
-Wednesday, 14:00-15:00, Literature, Hall C
-Thursday, 10:00-12:00, Data Structures, Room 203
-Thursday, 13:00-15:00, Ethics in AI, Auditorium
-Friday, 9:00-11:00, Physics, Room 105`;
 
 // Mock Data for Charts
 const weeklySubjectData = [
@@ -62,7 +53,7 @@ const COLORS = ['#8884d8', '#82ca9d', '#ffc658', '#ff8042', '#0088fe'];
 function SubmitButton() {
   const { pending } = useFormStatus();
   return (
-    <Button type="submit" disabled={pending} className="w-full">
+    <Button type="submit" disabled={pending} className="w-full max-w-xs mx-auto">
       {pending ? (
         <>
           <Loader2 className="mr-2 h-4 w-4 animate-spin" />
@@ -86,63 +77,35 @@ export function AcademicCoachClient() {
     <div className="space-y-8">
       <div className="text-center mb-8">
         <h1 className="text-4xl font-bold tracking-tight">Generate Your Schedule</h1>
-        <p className="text-muted-foreground mt-2">Let AI organize your academic life.</p>
+        <p className="text-muted-foreground mt-2">Let AI organize your academic life from your syllabus.</p>
       </div>
 
       <form action={dispatch}>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-          <Card>
-            <CardHeader>
-              <CardTitle>1. Timetable</CardTitle>
-              <CardDescription>
-                Paste your timetable below or upload a file.
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Textarea
-                name="timetable"
-                defaultValue={timetableDataString}
-                rows={8}
-                placeholder="e.g., Monday, 9:00-11:00, Calculus, Room 101"
-              />
-            </CardContent>
-            <CardFooter>
-              <Button variant="outline" className="w-full" asChild>
-                <Label htmlFor="timetable-file" className="cursor-pointer">
-                  <Upload className="mr-2 h-4 w-4" /> Upload Timetable
-                  <Input id="timetable-file" type="file" className="sr-only" />
-                </Label>
-              </Button>
-            </CardFooter>
-          </Card>
-
-          <Card>
-            <CardHeader>
-              <CardTitle>2. Syllabus (Optional)</CardTitle>
-              <CardDescription>
-                Provide your syllabus for smarter recommendations.
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Textarea
-                name="syllabus"
-                rows={8}
-                placeholder="Paste your syllabus content here..."
-              />
-            </CardContent>
-            <CardFooter>
-              <Button variant="outline" className="w-full" asChild>
-                 <Label htmlFor="syllabus-file" className="cursor-pointer">
-                  <Upload className="mr-2 h-4 w-4" /> Upload Syllabus
-                  <Input id="syllabus-file" type="file" className="sr-only" />
-                </Label>
-              </Button>
-            </CardFooter>
-          </Card>
-        </div>
-        <div className="mt-8 flex justify-center">
+        <Card className="max-w-2xl mx-auto">
+          <CardHeader>
+            <CardTitle>Syllabus</CardTitle>
+            <CardDescription>
+              Paste your syllabus below or upload a file. The AI will generate a timetable and study plan.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Textarea
+              name="syllabus"
+              rows={12}
+              placeholder="Paste your syllabus content here..."
+              required
+            />
+          </CardContent>
+          <CardFooter className="flex-col gap-4">
+             <Button variant="outline" className="w-full" asChild>
+               <Label htmlFor="syllabus-file" className="cursor-pointer">
+                <Upload className="mr-2 h-4 w-4" /> Upload Syllabus
+                <Input id="syllabus-file" type="file" className="sr-only" />
+              </Label>
+            </Button>
             <SubmitButton />
-        </div>
+          </CardFooter>
+        </Card>
       </form>
 
 
@@ -152,11 +115,15 @@ export function AcademicCoachClient() {
                 <CardHeader>
                 <CardTitle>Generated Timetable</CardTitle>
                 <CardDescription>
-                    Your weekly schedule. Hover over entries for actions.
+                    Your AI-generated weekly schedule. Hover over entries for actions.
                 </CardDescription>
                 </CardHeader>
                 <CardContent>
-                <TimetableGrid />
+                  {state.summary ? (
+                    <TimetableGrid timetableString={state.summary.timetableData} />
+                  ) : (
+                    <TimetableGrid />
+                  )}
                 </CardContent>
             </Card>
 
@@ -220,7 +187,7 @@ export function AcademicCoachClient() {
                     </div>
                 </div>
                 {state.summary && (
-                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-6">
                          <Card className="lg:col-span-1">
                             <CardHeader>
                                 <CardTitle>Performance Insights</CardTitle>
@@ -230,22 +197,31 @@ export function AcademicCoachClient() {
                                 {state.summary?.performanceInsights}
                             </CardContent>
                         </Card>
-                        <Card className="lg:col-span-1">
-                            <CardHeader>
-                                <CardTitle>Weekly Study Plan</CardTitle>
-                                <CardDescription>Your tailored study schedule</CardDescription>
-                            </CardHeader>
-                            <CardContent className="text-sm text-muted-foreground whitespace-pre-wrap">
-                                 {state.summary?.weeklyStudyPlan}
-                            </CardContent>
-                        </Card>
-                        <Card className="lg:col-span-1">
+                        <Card className="lg:col-span-2 xl:col-span-1">
                             <CardHeader>
                                 <CardTitle>Recommended Actions</CardTitle>
                                 <CardDescription>Steps for improvement</CardDescription>
                             </CardHeader>
                             <CardContent className="text-sm text-muted-foreground whitespace-pre-wrap">
                                 {state.summary?.recommendedActions}
+                            </CardContent>
+                        </Card>
+                        <Card className="lg:col-span-2 xl:col-span-1">
+                            <CardHeader>
+                                <CardTitle className="flex items-center gap-2"><Droplets className="text-primary"/> Hydration Tip</CardTitle>
+                                <CardDescription>A tip for your well-being</CardDescription>
+                            </CardHeader>
+                            <CardContent className="text-sm text-muted-foreground">
+                                {state.summary?.hydrationTip}
+                            </CardContent>
+                        </Card>
+                        <Card className="lg:col-span-2 xl:col-span-1">
+                            <CardHeader>
+                                <CardTitle>Weekly Study Plan</CardTitle>
+                                <CardDescription>Your tailored study schedule</CardDescription>
+                            </CardHeader>
+                            <CardContent className="text-sm text-muted-foreground whitespace-pre-wrap">
+                                 {state.summary?.weeklyStudyPlan}
                             </CardContent>
                         </Card>
                     </div>

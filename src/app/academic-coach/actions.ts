@@ -5,13 +5,11 @@ import { academicCoachProvidesWeeklySummary } from '@/ai/flows/academic-coach-we
 import { z } from 'zod';
 
 const schema = z.object({
-  timetable: z.string().min(10, { message: 'Timetable data seems too short.' }),
-  syllabus: z.string().optional(),
+  syllabus: z.string().min(10, { message: 'Syllabus content seems too short.' }),
 });
 
 export async function getWeeklySummary(prevState: any, formData: FormData) {
   const validatedFields = schema.safeParse({
-    timetable: formData.get('timetable'),
     syllabus: formData.get('syllabus'),
   });
 
@@ -23,7 +21,6 @@ export async function getWeeklySummary(prevState: any, formData: FormData) {
 
   try {
     const result = await academicCoachProvidesWeeklySummary({
-      timetableData: validatedFields.data.timetable,
       syllabus: validatedFields.data.syllabus,
     });
     return { summary: result, message: null };
