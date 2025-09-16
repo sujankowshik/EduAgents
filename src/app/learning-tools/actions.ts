@@ -4,7 +4,7 @@ import { generateFlashcards } from '@/ai/flows/flashcard-generator';
 import { z } from 'zod';
 
 const schema = z.object({
-  notes: z.string().min(20, { message: 'Notes must be at least 20 characters long.' }),
+  notes: z.string().min(10, { message: 'Question must be at least 10 characters long.' }),
 });
 
 export async function getFlashcards(prevState: any, formData: FormData) {
@@ -14,16 +14,16 @@ export async function getFlashcards(prevState: any, formData: FormData) {
 
   if (!validatedFields.success) {
     return {
-      flashcards: null,
+      answer: null,
       message: validatedFields.error.flatten().fieldErrors.notes?.join(' '),
     };
   }
 
   try {
     const result = await generateFlashcards({ notes: validatedFields.data.notes });
-    return { flashcards: result.flashcards, message: null };
+    return { answer: result.answer, message: null };
   } catch (e) {
     console.error(e);
-    return { flashcards: null, message: 'Failed to generate flashcards from AI.' };
+    return { answer: null, message: 'Failed to get an answer from the AI.' };
   }
 }

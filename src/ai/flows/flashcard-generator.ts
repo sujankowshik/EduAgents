@@ -1,10 +1,9 @@
-// src/ai/flows/flashcard-generator.ts
 'use server';
 
 /**
- * @fileOverview Flashcard generator AI agent.
+ * @fileOverview Learning Agent AI agent.
  *
- * - generateFlashcards - A function that generates flashcards from notes.
+ * - generateFlashcards - A function that generates answers to academic questions.
  * - GenerateFlashcardsInput - The input type for the generateFlashcards function.
  * - GenerateFlashcardsOutput - The return type for the generateFlashcards function.
  */
@@ -15,17 +14,12 @@ import {z} from 'genkit';
 const GenerateFlashcardsInputSchema = z.object({
   notes: z
     .string()
-    .describe('The notes to generate flashcards from.'),
+    .describe('The academic question to answer.'),
 });
 export type GenerateFlashcardsInput = z.infer<typeof GenerateFlashcardsInputSchema>;
 
 const GenerateFlashcardsOutputSchema = z.object({
-  flashcards: z.array(
-    z.object({
-      front: z.string().describe('The front of the flashcard.'),
-      back: z.string().describe('The back of the flashcard.'),
-    })
-  ).describe('The generated flashcards.'),
+  answer: z.string().describe('The expert answer to the question.'),
 });
 export type GenerateFlashcardsOutput = z.infer<typeof GenerateFlashcardsOutputSchema>;
 
@@ -34,19 +28,19 @@ export async function generateFlashcards(input: GenerateFlashcardsInput): Promis
 }
 
 const prompt = ai.definePrompt({
-  name: 'generateFlashcardsPrompt',
+  name: 'learningAgentPrompt',
   input: {schema: GenerateFlashcardsInputSchema},
   output: {schema: GenerateFlashcardsOutputSchema},
-  prompt: `You are a flashcard generator. You will be given a set of notes, and you will generate a set of flashcards from the notes.
+  prompt: `You are an expert academic learning agent. You will be given a question, and you will provide a clear, concise, and expert answer.
 
-Notes: {{{notes}}}
+Question: {{{notes}}}
 
-Flashcards:`,
+Answer:`,
 });
 
 const generateFlashcardsFlow = ai.defineFlow(
   {
-    name: 'generateFlashcardsFlow',
+    name: 'learningAgentFlow',
     inputSchema: GenerateFlashcardsInputSchema,
     outputSchema: GenerateFlashcardsOutputSchema,
   },

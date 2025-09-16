@@ -12,13 +12,15 @@ import {
   Home,
   PanelLeft,
   Calendar,
+  LayoutDashboard,
+  User,
 } from 'lucide-react';
 import Link from 'next/link';
-import { NexusLearnLogo } from '@/components/icons';
+import { EduAgentsLogo } from '@/components/icons';
 
 export const metadata: Metadata = {
-  title: 'NexusLearn',
-  description: 'AI-powered student success platform',
+  title: 'Edu Agents',
+  description: 'Personalized Guidance. Smarter Choices. Brighter Futures.',
 };
 
 export default function RootLayout({
@@ -26,6 +28,36 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const isWelcomePage = false; // This would be dynamic in a real app
+
+  if (isWelcomePage) {
+    return (
+      <html lang="en" suppressHydrationWarning>
+        <head>
+          <link rel="preconnect" href="https://fonts.googleapis.com" />
+          <link
+            rel="preconnect"
+            href="https://fonts.gstatic.com"
+            crossOrigin="anonymous"
+          />
+          <link
+            href="https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+            rel="stylesheet"
+          />
+        </head>
+        <body
+          className={cn(
+            'font-headline bg-background text-foreground antialiased'
+          )}
+          suppressHydrationWarning={true}
+        >
+          {children}
+          <Toaster />
+        </body>
+      </html>
+    );
+  }
+
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -36,7 +68,7 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap"
           rel="stylesheet"
         />
       </head>
@@ -61,22 +93,22 @@ export default function RootLayout({
                       href="#"
                       className="group flex h-10 w-10 shrink-0 items-center justify-center gap-2 rounded-full bg-primary text-lg font-semibold text-primary-foreground md:text-base"
                     >
-                      <NexusLearnLogo className="h-5 w-5 transition-all group-hover:scale-110" />
-                      <span className="sr-only">NexusLearn</span>
+                      <EduAgentsLogo className="h-5 w-5 transition-all group-hover:scale-110" />
+                      <span className="sr-only">Edu Agents</span>
                     </Link>
                     <Link
-                      href="/"
+                      href="/dashboard"
                       className="flex items-center gap-4 px-2.5 text-muted-foreground hover:text-foreground"
                     >
                       <Home className="h-5 w-5" />
-                      Dashboard
+                      Home
                     </Link>
                     <Link
-                      href="/academic-coach"
+                      href="/timetable-generator"
                       className="flex items-center gap-4 px-2.5 text-muted-foreground hover:text-foreground"
                     >
                       <Calendar className="h-5 w-5" />
-                      Academic Coach
+                      Timetable Generator
                     </Link>
                     <Link
                       href="/career-mentor"
@@ -93,16 +125,25 @@ export default function RootLayout({
                       Mock Interview
                     </Link>
                     <Link
-                      href="/learning-tools"
+                      href="/learning-agent"
                       className="flex items-center gap-4 px-2.5 text-muted-foreground hover:text-foreground"
                     >
                       <BookOpen className="h-5 w-5" />
-                      Learning Tools
+                      Learning Agent
                     </Link>
                   </nav>
                 </SheetContent>
               </Sheet>
-              {/* Header can have breadcrumbs or user menu later */}
+              <div className="ml-auto flex items-center gap-4">
+                <Button variant="ghost" size="icon">
+                  <LayoutDashboard className="h-5 w-5" />
+                  <span className="sr-only">Past Activities</span>
+                </Button>
+                <Button variant="ghost" size="icon">
+                  <User className="h-5 w-5" />
+                  <span className="sr-only">Profile</span>
+                </Button>
+              </div>
             </header>
             <main className="grid flex-1 items-start gap-4 p-4 sm:px-6 sm:py-0 md:gap-8">
               {children}

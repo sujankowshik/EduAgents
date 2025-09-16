@@ -8,13 +8,28 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-  CardFooter
+  CardFooter,
 } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { getWeeklySummary } from '../actions';
 import { TimetableGrid } from '@/app/_components/timetable-grid';
-import { Sparkles, Loader2 } from 'lucide-react';
+import { Sparkles, Loader2, Upload } from 'lucide-react';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import {
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  Legend,
+  ResponsiveContainer,
+  PieChart,
+  Pie,
+  Cell,
+} from 'recharts';
 
 const timetableDataString = `Monday, 9:00-11:00, Calculus, Room 101
 Monday, 13:00-16:00, Physics Lab, Lab A
@@ -25,82 +40,168 @@ Thursday, 10:00-12:00, Data Structures, Room 203
 Thursday, 13:00-15:00, Ethics in AI, Auditorium
 Friday, 9:00-11:00, Physics, Room 105`;
 
+// Mock Data for Charts
+const weeklySubjectData = [
+  { name: 'Calculus', value: 4 },
+  { name: 'Physics', value: 5 },
+  { name: 'Data Structures', value: 4 },
+  { name: 'Literature', value: 1 },
+  { name: 'Ethics in AI', value: 2 },
+];
+
+const dailyStudyData = [
+  { day: 'Mon', Calculus: 2, Physics: 3 },
+  { day: 'Tue', 'Data Structures': 2 },
+  { day: 'Wed', Calculus: 2, Literature: 1 },
+  { day: 'Thu', 'Data Structures': 2, 'Ethics in AI': 2 },
+  { day: 'Fri', Physics: 2 },
+];
+
+const COLORS = ['#8884d8', '#82ca9d', '#ffc658', '#ff8042', '#0088fe'];
 
 function SubmitButton() {
   const { pending } = useFormStatus();
   return (
-     <Button type="submit" disabled={pending} className="w-full">
+    <Button type="submit" disabled={pending} className="w-full">
       {pending ? (
         <>
           <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-          Generating Summary...
+          Generating...
         </>
       ) : (
         <>
           <Sparkles className="mr-2 h-4 w-4" />
-          Generate Weekly Summary
+          Generate Schedule
         </>
       )}
     </Button>
   );
 }
 
-
 export function AcademicCoachClient() {
   const initialState = { message: null, summary: null };
   const [state, dispatch] = useActionState(getWeeklySummary, initialState);
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-      <div className="lg:col-span-2">
-        <Card>
-          <CardHeader>
-            <CardTitle>My Timetable</CardTitle>
-            <CardDescription>
-              A visual overview of your weekly schedule.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <TimetableGrid />
-          </CardContent>
-        </Card>
-      </div>
-
-      <div className="lg:col-span-1 space-y-8">
-        <Card>
-           <CardHeader>
-            <CardTitle>AI Academic Coach</CardTitle>
-            <CardDescription>
-              Generate a summary of your week to identify key events and potential conflicts.
-            </CardDescription>
-          </CardHeader>
-          <form action={dispatch}>
-            <input type="hidden" name="timetable" value={timetableDataString} />
-            <CardFooter>
-              <SubmitButton />
-            </CardFooter>
-          </form>
-        </Card>
-
-        <Card>
+    <div className="space-y-8">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+        <div className="lg:col-span-2">
+          <Card>
             <CardHeader>
-                <CardTitle>Weekly Summary</CardTitle>
+              <CardTitle>Timetable Generator</CardTitle>
+              <CardDescription>
+                Your generated weekly schedule. Hover over entries for actions.
+              </CardDescription>
             </CardHeader>
             <CardContent>
-                {state.summary && (
-                    <p className="text-sm text-muted-foreground whitespace-pre-wrap">{state.summary}</p>
-                )}
-                {state.message && (
-                    <p className="text-sm text-destructive">{state.message}</p>
-                )}
-                {!state.summary && !state.message && (
-                    <p className="text-sm text-muted-foreground">
-                        Click the button above to generate your AI-powered weekly summary.
-                    </p>
-                )}
+              <TimetableGrid />
             </CardContent>
-        </Card>
+          </Card>
+        </div>
+
+        <div className="lg:col-span-1 space-y-8">
+          <Card>
+            <CardHeader>
+              <CardTitle>Add Timetable</CardTitle>
+              <CardDescription>
+                Enter manually or upload a file.
+              </CardDescription>
+            </CardHeader>
+            <form action={dispatch}>
+              <CardContent className="space-y-4">
+                <Textarea
+                  name="timetable"
+                  defaultValue={timetableDataString}
+                  rows={8}
+                  placeholder="Enter timetable here..."
+                />
+                <div>
+                  <Label htmlFor="syllabus">Add Syllabus (Optional)</Label>
+                  <Input id="syllabus" type="file" />
+                </div>
+              </CardContent>
+              <CardFooter className="flex-col gap-4">
+                <SubmitButton />
+                <Button variant="secondary" className="w-full">
+                  <Upload className="mr-2 h-4 w-4" /> Upload Timetable File
+                </Button>
+              </CardFooter>
+            </form>
+          </Card>
+        </div>
       </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Smart Study Coach</CardTitle>
+          <CardDescription>
+            AI-powered analytics and insights into your study habits.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div>
+              <h3 className="font-semibold mb-4 text-center">
+                Weekly Subject Distribution
+              </h3>
+              <ResponsiveContainer width="100%" height={300}>
+                <PieChart>
+                  <Pie
+                    data={weeklySubjectData}
+                    cx="50%"
+                    cy="50%"
+                    labelLine={false}
+                    outerRadius={100}
+                    fill="#8884d8"
+                    dataKey="value"
+                    nameKey="name"
+                    label={({ name, percent }) =>
+                      `${name} ${(percent * 100).toFixed(0)}%`
+                    }
+                  >
+                    {weeklySubjectData.map((entry, index) => (
+                      <Cell
+                        key={`cell-${index}`}
+                        fill={COLORS[index % COLORS.length]}
+                      />
+                    ))}
+                  </Pie>
+                  <Tooltip />
+                </PieChart>
+              </ResponsiveContainer>
+            </div>
+            <div>
+              <h3 className="font-semibold mb-4 text-center">
+                Daily Study Load
+              </h3>
+              <ResponsiveContainer width="100%" height={300}>
+                <BarChart data={dailyStudyData}>
+                  <CartesianGrid strokeDasharray="3 3" />
+                  <XAxis dataKey="day" />
+                  <YAxis />
+                  <Tooltip />
+                  <Legend />
+                  <Bar dataKey="Calculus" stackId="a" fill="#8884d8" />
+                  <Bar dataKey="Physics" stackId="a" fill="#82ca9d" />
+                  <Bar dataKey="Data Structures" stackId="a" fill="#ffc658" />
+                  <Bar dataKey="Literature" stackId="a" fill="#ff8042" />
+                  <Bar dataKey="Ethics in AI" stackId="a" fill="#0088fe" />
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+          </div>
+          {state.summary && (
+            <Card>
+              <CardHeader>
+                <CardTitle>Performance Insights & Recommendations</CardTitle>
+              </CardHeader>
+              <CardContent className="text-sm text-muted-foreground whitespace-pre-wrap">
+                {state.summary}
+              </CardContent>
+            </Card>
+          )}
+        </CardContent>
+      </Card>
     </div>
   );
 }

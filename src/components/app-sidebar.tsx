@@ -15,15 +15,19 @@ import {
   Home,
   Calendar,
 } from 'lucide-react';
-import { NexusLearnLogo } from '@/components/icons';
+import { EduAgentsLogo } from '@/components/icons';
 import { cn } from '@/lib/utils';
 
 const navItems = [
-  { href: '/', icon: Home, label: 'Dashboard' },
-  { href: '/academic-coach', icon: Calendar, label: 'Academic Coach' },
+  { href: '/dashboard', icon: Home, label: 'Home' },
+  {
+    href: '/timetable-generator',
+    icon: Calendar,
+    label: 'Timetable Generator',
+  },
   { href: '/career-mentor', icon: Briefcase, label: 'Career Mentor' },
   { href: '/mock-interview', icon: BotMessageSquare, label: 'Mock Interview' },
-  { href: '/learning-tools', icon: BookOpen, label: 'Learning Tools' },
+  { href: '/learning-agent', icon: BookOpen, label: 'Learning Agent' },
 ];
 
 export function AppSidebar() {
@@ -33,11 +37,11 @@ export function AppSidebar() {
     <aside className="fixed inset-y-0 left-0 z-10 hidden w-14 flex-col border-r bg-background sm:flex">
       <nav className="flex flex-col items-center gap-4 px-2 py-4">
         <Link
-          href="#"
+          href="/dashboard"
           className="group flex h-9 w-9 shrink-0 items-center justify-center gap-2 rounded-full bg-primary text-lg font-semibold text-primary-foreground md:h-8 md:w-8 md:text-base"
         >
-          <NexusLearnLogo className="h-5 w-5 transition-all group-hover:scale-110" />
-          <span className="sr-only">NexusLearn</span>
+          <EduAgentsLogo className="h-5 w-5 transition-all group-hover:scale-110" />
+          <span className="sr-only">Edu Agents</span>
         </Link>
         <TooltipProvider>
           {navItems.map((item) => (
