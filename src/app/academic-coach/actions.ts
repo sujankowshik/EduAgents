@@ -4,11 +4,11 @@
 import { academicCoachProvidesWeeklySummary } from '@/ai/flows/academic-coach-weekly-summary';
 import { z } from 'zod';
 import mammoth from 'mammoth';
-import pdf from 'pdf-parse';
 
 async function parseFile(file: File): Promise<string> {
     const buffer = await file.arrayBuffer();
     if (file.type.includes('pdf')) {
+        const pdf = (await import('pdf-parse')).default;
         const data = await pdf(Buffer.from(buffer));
         return data.text;
     } else if (file.type.includes('vnd.openxmlformats-officedocument.wordprocessingml.document')) {
