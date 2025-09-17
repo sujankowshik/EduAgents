@@ -1,3 +1,4 @@
+
 'use client';
 
 import type { Metadata } from 'next';
@@ -47,7 +48,6 @@ export default function RootLayout({
       </head>
       <body
         className={cn('font-body antialiased', 'min-h-screen w-full')}
-        suppressHydrationWarning={true}
       >
         <LayoutProvider>{children}</LayoutProvider>
         <Toaster />
