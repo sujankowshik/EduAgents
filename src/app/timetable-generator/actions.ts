@@ -59,6 +59,7 @@ export async function getWeeklySummary(prevState: any, formData: FormData) {
 
   if (!validatedFields.success) {
     return {
+      summary: null,
       message: validatedFields.error.flatten().fieldErrors.timetable?.join(' ') || 'Invalid form data.',
     };
   }
