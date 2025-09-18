@@ -14,14 +14,12 @@ async function parseFile(file: File): Promise<string> {
     } else if (file.type.includes('vnd.openxmlformats-officedocument.wordprocessingml.document')) {
         const { value } = await mammoth.extractRawText({ arrayBuffer: buffer });
         return value;
-    } else if (file.type.startsWith('text/')) {
-        return new TextDecoder().decode(buffer);
-    }
+    } 
     // Fallback for other file types that might contain text
     try {
-        return new TextDecoder('utf-8', { fatal: true }).decode(buffer);
+        return new TextDecoder('utf-8').decode(buffer);
     } catch (error) {
-        throw new Error('Unsupported file type. Please upload a PDF, DOCX, or a text-based file.');
+        throw new Error('Unsupported file type or file is corrupted. Please upload a valid PDF, DOCX, or a text-based file.');
     }
 }
 
@@ -59,6 +57,7 @@ export async function getWeeklySummary(prevState: any, formData: FormData) {
 
   if (!validatedFields.success) {
     return {
+      summary: null,
       message: validatedFields.error.flatten().fieldErrors.timetable?.join(' ') || 'Invalid form data.',
     };
   }
@@ -74,3 +73,4 @@ export async function getWeeklySummary(prevState: any, formData: FormData) {
     return { summary: null, message: 'Failed to generate summary from AI.' };
   }
 }
+
