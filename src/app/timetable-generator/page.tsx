@@ -1,5 +1,5 @@
-import { AcademicCoachClient } from '../academic-coach/_components/academic-coach-client';
+import { TimetableGeneratorClient } from './_components/timetable-generator-client';
 
 export default function TimetableGeneratorPage() {
-  return <AcademicCoachClient />;
+  return <TimetableGeneratorClient />;
 }
