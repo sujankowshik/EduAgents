@@ -14,13 +14,14 @@ async function parseFile(file: File): Promise<string> {
     } else if (file.type.includes('vnd.openxmlformats-officedocument.wordprocessingml.document')) {
         const { value } = await mammoth.extractRawText({ arrayBuffer: buffer });
         return value;
-    } else if (file.type.startsWith('text/')) {
-        return new TextDecoder().decode(buffer);
     }
+    
     // Fallback for other file types that might contain text
     try {
+        // The fatal flag means it will throw an error for invalid UTF-8, which is good for catching binary files.
         return new TextDecoder('utf-8', { fatal: true }).decode(buffer);
     } catch (error) {
+        // If it's not valid UTF-8, it's likely a binary file we don't support.
         throw new Error('Unsupported file type. Please upload a PDF, DOCX, or a text-based file.');
     }
 }
